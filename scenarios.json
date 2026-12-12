@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Collect answers, advance and propose submission",
+    "url": "https://jobs.example.test/apply/42",
+    "frames": [
+      {
+        "form": "id:application",
+        "controls": [
+          { "ref": "name:applicant", "type": "text", "required": true },
+          { "ref": "name:email", "type": "text", "required": true }
+        ],
+        "button": "id:continue",
+        "post": "https://jobs.example.test/apply/42/contact",
+        "expect": { "kind": "ask", "fields": ["full_name", "email"] }
+      },
+      {
+        "form": "id:application",
+        "controls": [
+          { "ref": "name:applicant", "type": "text", "required": true },
+          { "ref": "name:email", "type": "text", "required": true }
+        ],
+        "button": "id:continue",
+        "post": "https://jobs.example.test/apply/42/contact",
+        "answered": ["full_name", "email"],
+        "expect": { "kind": "advance" }
+      },
+      {
+        "form": "id:documents",
+        "controls": [{ "ref": "name:cv", "type": "file", "required": true }],
+        "button": "id:send",
+        "post": "https://jobs.example.test/apply/42/submit",
+        "expect": { "kind": "ask", "fields": ["resume"] }
+      },
+      {
+        "form": "id:documents",
+        "controls": [{ "ref": "name:cv", "type": "file", "required": true }],
+        "button": "id:send",
+        "post": "https://jobs.example.test/apply/42/submit",
+        "answered": ["resume"],
+        "expect": { "kind": "submit" }
+      }
+    ],
+    "after_submit": {
+      "url": "https://jobs.example.test/apply/42/thanks",
+      "receipt": "id:receipt",
+      "expect": "receipt_candidate"
+    }
+  },
+  {
+    "name": "Ask again after a conditional field appears",
+    "url": "https://jobs.example.test/apply/43",
+    "frames": [
+      {
+        "form": "id:application",
+        "controls": [
+          { "ref": "name:applicant", "type": "text", "required": true },
+          { "ref": "name:email", "type": "text", "required": true },
+          { "ref": "name:portfolio", "type": "text", "required": true }
+        ],
+        "button": "id:continue",
+        "post": "https://jobs.example.test/apply/43/contact",
+        "answered": ["full_name"],
+        "expect": { "kind": "ask", "fields": ["email", "portfolio"] }
+      }
+    ]
+  },
+  {
+    "name": "Stop on an unexpected submit control",
+    "url": "https://jobs.example.test/apply/44",
+    "frames": [
+      {
+        "form": "id:application",
+        "controls": [
+          { "ref": "name:applicant", "type": "text", "required": true },
+          { "ref": "name:email", "type": "text", "required": true }
+        ],
+        "button": "id:send",
+        "post": "https://jobs.example.test/apply/44/contact",
+        "answered": ["full_name", "email"],
+        "expect": { "kind": "blocked" }
+      }
+    ]
+  },
+  {
+    "name": "Reject a different tenant",
+    "url": "https://other.example.test/apply/42",
+    "frames": [
+      {
+        "form": "id:application",
+        "controls": [],
+        "button": "id:continue",
+        "post": "https://other.example.test/apply/42/contact",
+        "expect": { "kind": "unmatched" }
+      }
+    ]
+  }
+]

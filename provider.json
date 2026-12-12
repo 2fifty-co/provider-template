@@ -1,0 +1,59 @@
+{
+  "contract": "2fifty.form/v1",
+  "name": "demo-form",
+  "displayName": "Fictional careers form",
+  "version": "0.1.0",
+  "target": {
+    "host": "jobs.example.test",
+    "path": "/apply/:job"
+  },
+  "steps": [
+    {
+      "id": "contact",
+      "form": "id:application",
+      "fields": [
+        {
+          "id": "full_name",
+          "control": "name:applicant",
+          "type": "text"
+        },
+        {
+          "id": "email",
+          "control": "name:email",
+          "type": "text"
+        },
+        {
+          "id": "portfolio",
+          "control": "name:portfolio",
+          "type": "text",
+          "if_present": true
+        }
+      ],
+      "action": {
+        "kind": "advance",
+        "control": "id:continue",
+        "post": "/apply/:job/contact"
+      }
+    },
+    {
+      "id": "documents",
+      "form": "id:documents",
+      "fields": [
+        {
+          "id": "resume",
+          "control": "name:cv",
+          "type": "file"
+        }
+      ],
+      "action": {
+        "kind": "submit",
+        "control": "id:send",
+        "post": "/apply/:job/submit"
+      }
+    }
+  ],
+  "receipt": {
+    "path": "/apply/:job/thanks",
+    "control": "id:receipt"
+  }
+}
