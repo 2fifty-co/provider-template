@@ -2,7 +2,7 @@
   "contract": "2fifty.form/v1",
   "name": "demo-form",
   "displayName": "Fictional careers form",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "target": {
     "host": "jobs.example.test",
     "path": "/apply/:job"
